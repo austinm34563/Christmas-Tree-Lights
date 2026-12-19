@@ -51,12 +51,17 @@ class AnimationPlaylist:
                     self.current_animation.stop_animation()
 
                 # Pick a random color scheme
-                color_scheme_index = randrange(len(self.playlist.color_scheme_names))
-                if self.current_color_index is not None and self.current_color_index == color_scheme_index:
-                    color_scheme_index = (color_scheme_index + 1) % len(self.playlist.color_scheme_names)
-                self.current_color_index = color_scheme_index
-                color_palette_name = self.playlist.color_scheme_names[color_scheme_index]
-                color_scheme = self.palette_manager.get_color_palettes().get(color_palette_name)
+                color_scheme = None
+                while color_scheme is None:
+                    color_scheme_index = randrange(len(self.playlist.color_scheme_names))
+                    if self.current_color_index is not None and self.current_color_index == color_scheme_index:
+                        color_scheme_index = (color_scheme_index + 1) % len(self.playlist.color_scheme_names)
+                    self.current_color_index = color_scheme_index
+                    color_palette_name = self.playlist.color_scheme_names[color_scheme_index]
+                    color_scheme = self.palette_manager.get_color_palettes().get(color_palette_name)
+                    if color_scheme is None:
+                        name = self.playlist.color_scheme_names.pop(color_scheme_index)
+                        Logger.warning(self.TAG, f"Color palette not valid = '{name}'. Skipping and removing.")
 
                 # pick the animation corresponding to the name
                 animation_id = ANIMATIONS[animation_name]["id"]

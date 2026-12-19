@@ -175,7 +175,7 @@ class AudioVisualReceiver:
         with self.visualization_lock:
             self.visualization_enabled = bool(enabled)
 
-        if not enabled:
+        if not enabled and self.on_stop() is not None:
             self.on_stop()
 
         Logger.info(self.tag, f"Visualization/audio enabled = {enabled}")
