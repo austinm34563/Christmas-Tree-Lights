@@ -399,7 +399,7 @@ class Bouncing(Animation):
 
 
 class Twinkle(Animation):
-    def __init__(self, pixel_count, pixels, colors, delay=0.01, speed=1, seed=42, delta=1, fps_render=60):
+    def __init__(self, pixel_count, pixels, colors, delay=0.01, speed=1, seed=42, rate=1, fps_render=60):
         """
         Constructor for Twinkle class.
 
@@ -409,11 +409,11 @@ class Twinkle(Animation):
         :param delay: Delay set between update calls. Defaults to 10ms delay (~100 FPS)
         :param speed: Speed rate relative to delay. (2.0 = double speed, 0.5 = half speed)
         :param seed: Random seed
-        :param delta: Tracks change rate of brightness per pixel
+        :param rate: Tracks change rate of brightness per pixel
         """
         super().__init__(pixel_count, pixels, colors, delay, speed, fps_render)
         self.seed = seed
-        self.delta = delta
+        self.rate = rate
         self.delta = 0
         self.random_start_points = []
         self.TAG = "Twinkle"
@@ -449,10 +449,10 @@ class Twinkle(Animation):
             self.pixels[i] = scaled_color
 
         # Increment the delta for the next update
-        self.delta += self.delta
+        self.delta += self.rate
 
 class TwinkleCycle(Animation):
-    def __init__(self, pixel_count, pixels, colors, delay=0.01, speed=1, seed=42, delta=1, fps_render=60):
+    def __init__(self, pixel_count, pixels, colors, delay=0.01, speed=1, seed=42, rate=1, fps_render=60):
         """
         Constructor for TwinkleCycle class.
 
@@ -462,11 +462,11 @@ class TwinkleCycle(Animation):
         :param delay: Delay set between update calls. Defaults to 10ms delay (~100 FPS)
         :param speed: Speed rate relative to delay. (2.0 = double speed, 0.5 = half speed)
         :param seed: Random seed
-        :param delta: Tracks change rate of brightness per pixel
+        :param rate: Tracks change rate of brightness per pixel
         """
         super().__init__(pixel_count, pixels, colors, delay, speed, fps_render)
         self.seed = seed
-        self.delta = delta
+        self.rate = delta
         self.delta = 0
         self.random_start_points = []
         self.color_indices = [random.randint(0, len(colors) - 1) for _ in range(pixel_count)]
@@ -513,7 +513,7 @@ class TwinkleCycle(Animation):
             self.pixels[i] = scaled_color
 
         # Increment the delta for the next update
-        self.delta += self.delta
+        self.delta += self.rate
 
 class Cover(Animation):
     def __init__(self, pixel_count, pixels, colors, delay=0.03, speed=1, fps_render=60):
